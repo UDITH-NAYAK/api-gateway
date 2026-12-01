@@ -10,14 +10,15 @@ import java.util.Optional;
 @Component
 public class RouteMatcher {
 
-    private final List<GatewayProperties.RouteDefinition> routes;
+    private final List<Route> routes;
     public RouteMatcher(GatewayProperties props){
         this.routes = props.routes().stream()
-                .sorted(Comparator.comparingInt((GatewayProperties.RouteDefinition r)->r.pathPrefix().length()).reversed()).toList();
+                .sorted(Comparator.comparingInt((Route r)->r.match().pathPrefix().length()).reversed()).toList();
     }
-    public Optional<GatewayProperties.RouteDefinition>match(String path){
-        return routes.stream()
-                .filter(route->route.pathPrefix().equals(path)||
-                        path.startsWith(route.pathPrefix())).findFirst();
+    public Optional<Route>match(String path){
+        return
+        routes.stream()
+                .filter(route->route.match().pathPrefix().equals(path)||
+                        path.startsWith(route.match().pathPrefix()+"/")).findFirst();
     }
 }
